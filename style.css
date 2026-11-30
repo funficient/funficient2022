@@ -401,7 +401,9 @@ button {
   font-weight: 600;
   border-radius: 0.5em; 
   box-shadow: 5px 5px 15px hsla(184, 100%, 18%, 0.2);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   max-width: fit-content;
   padding: 1em 2.5em;
   border: none;
@@ -411,7 +413,9 @@ button {
 }
 
 .button::after {
-    display: inline-block;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
     padding-left: 1.5em;
     content: "\2192";
 }
@@ -1132,6 +1136,123 @@ header .navigation,
 
 .stretch {
     grid-column: 1/-1;
+}
+
+.retreat-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2em;
+    margin-top: 2.5em;
+    margin-inline: clamp(1rem, 5vw, 5rem);
+}
+
+.retreat-feature-card {
+    position: relative;
+    height: 420px;
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: 1rem;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 12px 35px rgba(0, 48, 52, 0.14);
+}
+
+.retreat-feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(0, 48, 52, 0.92) 0%, rgba(0, 48, 52, 0.62) 58%, rgba(0, 48, 52, 0.12) 100%);
+}
+
+.retreat-feature-pathfinder {
+    background-image: url("assets/coffee-bay-wild-coast-hike.jpg");
+}
+
+.retreat-feature-coastal {
+    background-image: url("assets/coffee-bay-coastline.jpg");
+}
+
+.retreat-feature-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 100%;
+    min-height: 420px;
+    width: min(78%, 430px);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    box-sizing: border-box;
+    color: #fff;
+    text-align: left;
+}
+
+.retreat-feature-tag {
+    margin-bottom: 1rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.retreat-feature-content h2 {
+    margin: 0 0 0.75rem;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+}
+
+.retreat-feature-content p {
+    margin: 0 0 1.25rem;
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.retreat-feature-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.retreat-feature-button::after {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    content: "\2192";
+    padding-left: 1.5em;
+}
+
+.retreat-feature-button:hover {
+    background: var(--seagreen800);
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+@media (max-width: 950px) {
+    .retreat-feature-grid {
+        grid-template-columns: 1fr;
+        margin-inline: clamp(0.75rem, 4vw, 1.25rem);
+    }
+
+    .retreat-feature-card {
+        height: 380px;
+        min-height: 380px;
+    }
+
+    .retreat-feature-content {
+        height: 100%;
+        min-height: 380px;
+    }
 }
 
 .recommended {
@@ -2091,9 +2212,6 @@ a.card-link:hover .card,
 
       .button {
         width: 100%;
-      }
-      .button::after {
-        content: "";
       }
       
     .card-container {
