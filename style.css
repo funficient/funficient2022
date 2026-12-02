@@ -1172,6 +1172,13 @@ header .navigation,
     background-image: url("assets/coffee-bay-coastline.jpg");
 }
 
+.retreat-feature-pathfinder .retreat-feature-content,
+.retreat-feature-coastal .retreat-feature-content {
+    width: 100%;
+    max-width: none;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
 .retreat-feature-content {
     position: relative;
     z-index: 1;
@@ -1238,6 +1245,42 @@ header .navigation,
     color: #fff;
 }
 
+.retreat-feature-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.retreat-feature-actions .retreat-feature-button {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    min-height: 3rem;
+    padding: 0.85rem 0.5rem;
+    font-size: clamp(0.65rem, 0.95vw, 0.8rem);
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.retreat-feature-actions a.retreat-feature-button::after {
+    content: none;
+    padding-left: 0;
+}
+
+.retreat-feature-actions .wtrvl-checkout_button {
+    border: 2px solid #fff;
+    background: #fff;
+    color: var(--seagreen800);
+}
+
+.retreat-feature-actions .wtrvl-checkout_button:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--seagreen800);
+}
+
 @media (max-width: 950px) {
     .retreat-feature-grid {
         grid-template-columns: 1fr;
@@ -1252,6 +1295,19 @@ header .navigation,
     .retreat-feature-content {
         height: 100%;
         min-height: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    .retreat-feature-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .retreat-feature-actions .retreat-feature-button {
+        flex: none;
+        width: 100%;
+        margin: 0;
     }
 }
 
@@ -3102,12 +3158,67 @@ iframe::-webkit-scrollbar { display: none; }
 .hero-cta { display: flex; 
   gap: 1rem; 
   justify-content: center; 
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
    }
 
+.hero-cta .jam-weekend-button,
+.hero-cta .jam-full-experience-button {
+  margin: 0;
+}
+
+.hero-cta .jam-weekend-button {
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.hero-cta .jam-full-experience-button {
+  border: 2px solid #fff;
+  background: #fff;
+  color: var(--seagreen800);
+}
+
+.hero-cta .jam-full-experience-button:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--seagreen800);
+}
+
+.hero-cta .jam-weekend-button:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--seagreen800);
+}
+
+.jam-learn-more-link {
+  display: inline-block;
+  margin: 0.25rem 0 1.25rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jam-learn-more-link:hover {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
 
 .servicejam {
-  width: 50%;
-  margin: auto;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 769px) {
+  .hero-cta .jam-weekend-button,
+  .hero-cta .jam-full-experience-button {
+    flex: 1;
+    max-width: none;
+  }
 }
 @media (max-width: 768px) {
   .hero-card.full-width { padding: 2rem 1rem; }
